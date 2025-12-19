@@ -1,0 +1,90 @@
+# 配置模板文件
+# 请将订阅链接下载的配置文件替换此文件，或手动配置代理节点
+
+allow-lan: true
+dns:
+  default-nameserver:
+  - 119.29.29.29
+  - 223.5.5.5
+  enable: true
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+  - https://doh.pub/dns-query
+  - https://223.6.6.6/dns-query
+  use-hosts: true
+log-level: warning
+mixed-port: 7890
+mode: rule
+
+# 代理服务器配置
+# 请替换为你的实际代理节点
+proxies:
+- name: 示例节点
+  password: your-password
+  port: 443
+  server: your-server.com
+  tls: true
+  type: http
+  username: your-username
+
+# 代理组配置
+proxy-groups:
+- name: Proxy
+  proxies:
+  - 🌐 全球智能
+  - 示例节点
+  type: select
+
+# 自动选择最优节点
+- interval: 7200
+  name: 🌐 全球智能
+  proxies:
+  - 示例节点
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+
+# 规则配置
+rules:
+# 本地网络直连
+- DOMAIN-SUFFIX,local,DIRECT
+- IP-CIDR,127.0.0.0/8,DIRECT
+- IP-CIDR,172.16.0.0/12,DIRECT
+- IP-CIDR,192.168.0.0/16,DIRECT
+- IP-CIDR,10.0.0.0/8,DIRECT
+
+# 开发工具走代理
+- DOMAIN-SUFFIX,github.com,Proxy
+- DOMAIN-SUFFIX,githubapp.com,Proxy
+- DOMAIN-SUFFIX,githubassets.com,Proxy
+- DOMAIN-SUFFIX,githubusercontent.com,Proxy
+- DOMAIN-SUFFIX,github.io,Proxy
+- DOMAIN-SUFFIX,gitlab.com,Proxy
+- DOMAIN-SUFFIX,npmjs.org,Proxy
+- DOMAIN-SUFFIX,npmjs.com,Proxy
+- DOMAIN-SUFFIX,pypi.org,Proxy
+- DOMAIN-SUFFIX,docker.com,Proxy
+- DOMAIN-SUFFIX,docker.io,Proxy
+
+# Google 相关
+- DOMAIN-KEYWORD,google,Proxy
+- DOMAIN-SUFFIX,googleapis.com,Proxy
+- DOMAIN-SUFFIX,gstatic.com,Proxy
+- DOMAIN-SUFFIX,youtube.com,Proxy
+- DOMAIN-SUFFIX,ytimg.com,Proxy
+
+# AI 服务
+- DOMAIN-SUFFIX,openai.com,Proxy
+- DOMAIN-SUFFIX,chatgpt.com,Proxy
+- DOMAIN-SUFFIX,claude.ai,Proxy
+- DOMAIN-SUFFIX,anthropic.com,Proxy
+
+# 技术文档
+- DOMAIN-SUFFIX,stackoverflow.com,Proxy
+- DOMAIN-SUFFIX,medium.com,Proxy
+- DOMAIN-SUFFIX,dev.to,Proxy
+
+# 国内IP直连
+- GEOIP,CN,DIRECT
+
+# 默认规则 - 使用自动选择最优节点
+- MATCH,🌐 全球智能
